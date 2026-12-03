@@ -7,7 +7,7 @@ for s in range(32):
   x=r+a;y=f+b;S[-1].append(x*4+y//2 if 0<=x<8 and 0<=y<8 else -1)
   x=r+2*a;y=f+2*b;J[-1].append(x*4+y//2 if 0<=x<8 and 0<=y<8 else -1)
 D={1:(0,1),-1:(2,3),2:(0,1,2,3),-2:(0,1,2,3)}
-N=[0];B=9000;T={}
+N=[0];B=9000;T={};K={};H={}
 class X(Exception):pass
 def Jm(b,s,h):
  o=[]
@@ -42,9 +42,11 @@ def E(b,c):
  s=0
  for i,p in enumerate(b):
   if p:
-   v=100 if p*p==1 else 175
+   v=100 if p*p==1 else 200
    if p*p==1:
-    r=i>>2;v+=6*(r if p>0 else 7-r)+(5 if i in(13,14,17,18)else 0)
+    r=i>>2;v+=6*(r if p>0 else 7-r)+(5 if i in(13,14,17,18)else 0)+(10 if(r==0 and p>0)or(r==7 and p<0)else 0)
+   else:
+    r=i>>2;v+=4 if 2<r<5 else 0
    s+=v if p>0 else-v
  s+=s//8
  return s if c==0 else-s
@@ -77,14 +79,17 @@ def R(b,c,d,a,e,n,l):
   if t[2]==1 and t[1]>=e:return t[1]
   if t[2]==2 and t[1]<=a:return t[1]
  ao=a;bm=t[3] if t else None
- ms.sort(key=lambda m:(0 if m==bm else 1,0 if len(m)>2 or abs(m[1]-m[0])>6 else 1,-len(m)))
+ kl=K.get(l,())
+ ms.sort(key=lambda m:(0 if m==bm else 1,0 if len(m)>2 or abs(m[1]-m[0])>6 else 1,-len(m),0 if m in kl else 1,-H.get(m,0)))
  v=-10**9
  for m in ms:
   z=0 if len(m)>2 or abs(m[1]-m[0])>6 else n+1
   s=-R(ap(b,m),1-c,d-1,-e,-a,z,l+1)
   if s>v:v=s;bm=m
   if v>a:a=v
-  if a>=e:break
+  if a>=e:
+   if len(m)==2 and abs(m[1]-m[0])<=6:K[l]=((m,)+K.get(l,())[:1]);H[m]=H.get(m,0)+d*d
+   break
  T[k]=(d,v,2 if v<=ao else 1 if v>=e else 0,bm)
  return v
 def P(m):return tuple((int(m[i+1])-1)*4+((ord(m[i])-97)>>1) for i in range(0,len(m),2))
@@ -113,7 +118,7 @@ def main():
  while True:
   g=post("/game",{})
   if not g or g.get("status")=="done":break
-  T.clear()
+  T.clear();K.clear();H.clear()
   while g.get("status")=="your_move":
    z=g["position"].split();b=[0]*32
    for i,ch in enumerate(z[0]):b[i]={"b":1,"B":2,"w":-1,"W":-2}.get(ch,0)
