@@ -7,7 +7,7 @@ for s in range(32):
   x=r+a;y=f+b;S[-1].append(x*4+y//2 if 0<=x<8 and 0<=y<8 else -1)
   x=r+2*a;y=f+2*b;J[-1].append(x*4+y//2 if 0<=x<8 and 0<=y<8 else -1)
 D={1:(0,1),-1:(2,3),2:(0,1,2,3),-2:(0,1,2,3)}
-N=[0];B=9000;T={};K={};H={}
+N=[0];B=8000;T={};K={};H={}
 class X(Exception):pass
 def Jm(b,s,h):
  o=[]
