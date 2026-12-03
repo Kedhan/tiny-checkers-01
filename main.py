@@ -39,7 +39,7 @@ def ap(b,m):
  n[m[-1]]=p*2 if(p==1 and m[-1]>27)or(p==-1 and m[-1]<4)else p
  return n
 def E(b,c):
- s=0
+ s=0;mb=0
  for i,p in enumerate(b):
   if p:
    v=100 if p*p==1 else 200
@@ -48,7 +48,10 @@ def E(b,c):
    else:
     r=i>>2;v+=4 if 2<r<5 else 0
    s+=v if p>0 else-v
- s+=s//8
+   for d in D[p]:
+    t=S[i][d]
+    if t>=0 and not b[t]:mb+=1 if p>0 else-1
+ s+=s//8+3*mb
  return s if c==0 else-s
 def Q(b,c,a,e,n,l):
  if n>=40:return 0
